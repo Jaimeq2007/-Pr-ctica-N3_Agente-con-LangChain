@@ -1,0 +1,5 @@
+URL de la aplicación: 
+Usuario de prueba (correo): docente@test.com
+Contraseña de prueba: Docente2026
+Repositorio: 
+Video: 
