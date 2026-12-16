@@ -1,5 +1,5 @@
-URL de la aplicación: 
+URL de la aplicación: https://lingo-agente.onrender.com/
 Usuario de prueba (correo): docente@test.com
 Contraseña de prueba: Docente2026
-Repositorio: 
-Video: 
+Repositorio: https://github.com/Jaimeq2007/-Pr-ctica-N3_Agente-con-LangChain.git
+Video:  https://drive.google.com/file/d/1IT5C2l1QvuzqmRZlRt77PSk0pP1CRUBQ/view?usp=sharing
