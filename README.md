@@ -5,6 +5,8 @@ texto, **fotos, audios y documentos**, responde con **RAG** citando la fuente, c
 y un traductor, **busca en la web**, consulta el **clima**, **envía material por correo**, **genera imágenes** y
 **audios de pronunciación**, guarda cada conversación y separa los datos de cada usuario.
 
+**Aplicación desplegada:** https://lingo-agente.onrender.com
+
 ## Arquitectura
 
 ```mermaid
@@ -111,13 +113,17 @@ streamlit run app.py
 | `GEMINI_MODEL`, `EMBEDDING_MODEL`, `TTS_MODEL`, `IMAGE_MODEL` | Opcionales | Opcional |
 | `TEST_A_*`, `TEST_B_*` | Solo para `verificar_seguridad.py` | No |
 
-## Despliegue en Streamlit Community Cloud
+## Despliegue en Render
 1. Sube el proyecto a GitHub (`.env` ya está excluido por `.gitignore`).
-2. En share.streamlit.io: *Create app*, elige el repositorio y `app.py`.
-3. En *Advanced settings* elige Python 3.12 y pega los secretos según `.streamlit/secrets.toml.example`.
-4. *Deploy*. En Supabase > *Authentication > Users > Add user* crea el usuario de prueba del docente (con *Auto Confirm User*).
+2. En render.com: *New > Web Service*, conecta el repositorio y elige el lenguaje Python 3 y la rama `main`.
+3. **Build Command:** `pip install -r requirements.txt`
+4. **Start Command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+5. En *Environment* agrega las variables de la tabla anterior marcadas con «Sí» y fija `PYTHON_VERSION` en una versión 3.12. **No** agregues `SUPABASE_SECRET_KEY`.
+6. *Deploy Web Service*. En Supabase > *Authentication > Users > Add user* crea el usuario de prueba del docente (con *Auto Confirm User*).
 
-Alternativa en Render: build `pip install -r requirements.txt`, start `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`.
+El plan gratuito de Render suspende el servicio tras un periodo de inactividad: la primera visita puede tardar en responder.
+
+Alternativa: Streamlit Community Cloud (share.streamlit.io), con Python 3.12 y los secretos según `.streamlit/secrets.toml.example`.
 
 ## Pruebas sugeridas
 | Prueba | Qué hacer | Resultado esperado |
@@ -152,4 +158,3 @@ Alternativa en Render: build `pip install -r requirements.txt`, start `streamlit
 - El feedback de pronunciación del modelo es aproximado: no mide fonemas.
 - Las imágenes generadas pueden tener detalles erróneos (las vectoriales son simples); la traducción de MyMemory es automática y puede ser literal.
 - El plan gratuito de Gemini tiene límites de uso y Google puede usar esos datos para mejorar sus productos.
-- Un proyecto gratuito de Supabase se pausa tras un periodo de inactividad: revísalo antes de la entrega.
